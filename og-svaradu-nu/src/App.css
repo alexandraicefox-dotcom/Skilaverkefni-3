@@ -1,0 +1,135 @@
+:root {
+  color-scheme: dark;
+  --background: #090812;
+  --panel: #121022;
+  --text: #f5f2ff;
+  --muted: #c6bddb;
+  --cyan: #51f5f5;
+  --pink: #ff65ce;
+  --purple: #665294;
+  --green: #6effa8;
+  --red: #ff819d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 10% 0%, #31134b, transparent 48%),
+    radial-gradient(ellipse at 100% 80%, #0d3540, transparent 48%),
+    var(--background);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+main {
+  width: calc(100% - 2rem);
+  max-width: 42rem;
+  margin: clamp(1rem, 7vw, 5rem) auto;
+  padding: clamp(1.25rem, 5vw, 2.75rem);
+  border: 1px solid var(--purple);
+  border-top: 3px solid var(--pink);
+  border-radius: 1rem;
+  background: var(--panel);
+  box-shadow: 0 0 2rem #ff65ce24, 0 1rem 3rem #0008;
+}
+
+h1,
+h2 {
+  margin: 0 0 1rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  color: var(--cyan);
+  font-size: clamp(2rem, 7vw, 3.25rem);
+  text-shadow: 0 0 1rem #51f5f550;
+}
+
+h2 {
+  font-size: clamp(1.25rem, 4vw, 1.7rem);
+}
+
+p {
+  color: var(--muted);
+}
+
+section > p:first-child {
+  margin-top: 0;
+  color: var(--pink);
+  font-family: ui-monospace, monospace;
+  font-weight: 700;
+}
+
+button {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--cyan);
+  border-radius: 0.5rem;
+  background: var(--cyan);
+  color: #081618;
+  font: inherit;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+button:not(:disabled):hover {
+  box-shadow: 0 0 1rem #51f5f566;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+button:disabled:not(.answer) {
+  border-color: var(--purple);
+  background: #242035;
+  color: var(--muted);
+}
+
+.answer {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.65rem;
+  border-color: var(--purple);
+  background: #1c1730;
+  color: var(--text);
+  text-align: left;
+}
+
+.answer:not(:disabled):hover {
+  border-color: var(--cyan);
+  background: #1b2d3a;
+}
+
+.answer--correct {
+  border-color: var(--green);
+  background: #10291f;
+  color: var(--green);
+  box-shadow: 0 0 0.75rem #6effa830;
+}
+
+.answer--incorrect {
+  border-color: var(--red);
+  background: #351725;
+  color: var(--red);
+  box-shadow: 0 0 0.75rem #ff819d30;
+}
+
+section > button:last-child {
+  margin-top: 0.75rem;
+}
